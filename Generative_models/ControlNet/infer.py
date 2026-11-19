@@ -37,20 +37,18 @@ if __name__ == "__main__":
     
     if opt.attr_type=='ISIC':
         syn_label_dir = '/path/to/your/DATASET/ISIC_resize/masks/all/train'
-        pt = "High-resolution dermoscopic image of a malignant melanoma on human skin. The lesion has asymmetric shape, irregular borders, multiple colors (dark brown, black, blue-gray), and a blue-white veil. ISIC dataset style, clinical quality, macro shot, dermatology dataset."
+        pt = "A realistic dermoscopic image of a skin lesion, showing natural skin texture, clinically plausible lesion pigmentation, and clearly defined lesion boundaries. Dermoscopy imaging style."
     elif opt.attr_type=='Polyp':
         pt = "A high-resolution colonoscopy image showing the inside of the colon with realistic lighting and texture. A small to medium-sized polyp is clearly visible on the colon wall, with natural folds and moist surfaces. Medical imaging style, endoscopic view, clean and clinical appearance."
         syn_label_dir = '/path/to/your/DATASET/Polyp_resize/masks/all/train'
     elif opt.attr_type=='Nuclei':
         syn_label_dir = '/path/to/your/DATASET/Nuclei_resize/masks/all/train'
-        pt = "Breast pathology slide showing: Invasive carcinoma, H&E staining, 20x magnification, Clear nuclear pleomorphism"
+        pt = "A realistic H&E-stained histopathology image showing multiple cell nuclei with natural variations in nuclear morphology, staining intensity, and surrounding tissue texture. Digital pathology microscopy style."
     elif opt.attr_type=='Prostate':
         syn_label_dir = '/path/to/your/DATASET/Prostate_resize/masks/all/train'
         pt = "Generate a high-resolution T2-weighted MRI image of human prostate"
     elif opt.attr_type=='Fundus':
         syn_label_dir = '/path/to/your/DATASET/Fundus_resize/masks/all/train'
-        #pt = "Realistic fundus image, human retina, optic disc and blood vessels visible, medical imaging style."
-        #pt="Realistic fundus image, human retina. Clearly visible optic disc containing a paler, central optic cup. Blood vessels visible, medical imaging style."
         pt="Realistic fundus image, human retina. The optic disc is visible as a bright oval structure. Within the disc, the optic cup appears as a distinct, pale, central depression. Retinal blood vessels converge and bend over the rim of the cup. Medical imaging style."
     elif opt.attr_type=='Chaos':
         syn_label_dir = '/path/to/your/DATASET/Chaos_resize/masks/all/train'
@@ -62,6 +60,7 @@ if __name__ == "__main__":
     
     model = create_model('./models/cldm_v15.yaml').cpu()
     model.load_state_dict(load_state_dict(opt.ckpt, location='cpu'))
+    model.only_mid_control = True
     model = model.cuda()
     
     ddim_sampler = DDIMSampler(model)

@@ -1,0 +1,116 @@
+{
+  "Chaos": {
+    "train": {
+      "images": 2299,
+      "masks": 2299,
+      "missing_masks": 0,
+      "extra_masks": 0
+    },
+    "test": {
+      "images": 575,
+      "masks": 575,
+      "missing_masks": 0,
+      "extra_masks": 0
+    },
+    "same_filename_across_splits": 0,
+    "train_cases": 16,
+    "test_cases": 4,
+    "shared_case_ids": 0
+  },
+  "Prostate": {
+    "train": {
+      "images": 3005,
+      "masks": 3005,
+      "missing_masks": 0,
+      "extra_masks": 0
+    },
+    "test": {
+      "images": 882,
+      "masks": 882,
+      "missing_masks": 0,
+      "extra_masks": 0
+    },
+    "same_filename_across_splits": 0,
+    "train_cases": 89,
+    "test_cases": 27,
+    "shared_case_ids": 0
+  },
+  "Polyp": {
+    "train": {
+      "images": 1750,
+      "masks": 1750,
+      "missing_masks": 0,
+      "extra_masks": 0
+    },
+    "test": {
+      "images": 438,
+      "masks": 438,
+      "missing_masks": 0,
+      "extra_masks": 0
+    },
+    "same_filename_across_splits": 0
+  },
+  "Fundus": {
+    "train": {
+      "images": 2377,
+      "masks": 2377,
+      "missing_masks": 0,
+      "extra_masks": 0
+    },
+    "test": {
+      "images": 594,
+      "masks": 594,
+      "missing_masks": 0,
+      "extra_masks": 0
+    },
+    "same_filename_across_splits": 0
+  },
+  "ISIC": {
+    "train": {
+      "images": 2000,
+      "masks": 2000,
+      "missing_masks": 0,
+      "extra_masks": 0
+    },
+    "test": {
+      "images": 600,
+      "masks": 600,
+      "missing_masks": 0,
+      "extra_masks": 0
+    },
+    "same_filename_across_splits": 0
+  },
+  "FeTS": {
+    "train": {
+      "images": 24256,
+      "masks": 24256,
+      "missing_masks": 0,
+      "extra_masks": 0
+    },
+    "test": {
+      "images": 6104,
+      "masks": 6104,
+      "missing_masks": 0,
+      "extra_masks": 0
+    },
+    "same_filename_across_splits": 0,
+    "train_cases": 767,
+    "test_cases": 195,
+    "shared_case_ids": 0
+  },
+  "Nuclei": {
+    "train": {
+      "images": 713,
+      "masks": 713,
+      "missing_masks": 0,
+      "extra_masks": 0
+    },
+    "test": {
+      "images": 174,
+      "masks": 174,
+      "missing_masks": 0,
+      "extra_masks": 0
+    },
+    "same_filename_across_splits": 0
+  }
+}

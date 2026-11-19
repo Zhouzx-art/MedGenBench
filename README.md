@@ -1,24 +1,30 @@
 # A Standardized Benchmark of Generative Models Across Medical Imaging Modalities
 
-## Features
-![overview](figures/figure1.png)
+## ✨ Features
+
+![Benchmark Overview](figures/figure1.png)
+
 - 📊 **Standardized Multi-modality Benchmark**  
-  A unified benchmarking framework covering six medical imaging domains, enabling fair comparison across diverse generative models under consistent data preprocessing and mask-to-image protocols.
+  A unified benchmark covering **8 generative models across 7 datasets spanning 6 medical imaging modalities**, with consistent data preprocessing, dataset splits, mask-to-image generation protocols, and evaluation procedures.
 
-- 🤖 **Comprehensive Model Coverage**  
-  Includes representative paradigms: VAE, GAN, Diffusion, Autoregressive, and Flow-based models.
+- 🤖 **Diverse Generative Model Coverage**  
+  Evaluates representative implementations from **five generative paradigms**: Variational Autoencoders (VAEs), Generative Adversarial Networks (GANs), Diffusion Models, Autoregressive Models, and Flow-based Models.
 
-- 🧪 **Multi-level Evaluation Framework**  
-  Combines:
-  - Distribution-level metrics (FID, KID, FLD)  
-  - Task-level evaluation (Clinical Utility metric in downstream tasks)  
-  - Sample-level structural consistency (Image–mask matching score)
+- 🧪 **Multi-dimensional Evaluation Framework**  
+  Provides a comprehensive assessment of synthetic medical images across multiple dimensions:
+  - **Image Fidelity:** FID, KID, and FLD
+  - **Downstream Utility:** Segmentation performance on held-out real images using nnU-Net v2
+  - **Structural Consistency:** Image–mask matching score
+  - **Computational Efficiency:** Training time, inference time, and model parameters
 
-- ⚡ **Efficiency Analysis**  
-  Evaluates training cost, inference speed, and model size, revealing trade-offs between performance and computational efficiency.
+- 🔍 **Training-data Memorization Analysis**  
+  Assesses potential memorization using pixel-wise Pearson correlation and Mean Maximum Correlation (MMC), comparing synthetic-to-train, synthetic-to-test, and real-test-to-train similarities.
 
-- 🔍 **Sample-level Data Curation**  
-  A composite scoring strategy integrating perceptual quality and matching score to select high-quality synthetic data.
+- ⚡ **Performance–Efficiency Trade-off Analysis**  
+  Examines the relationships among image fidelity, downstream utility, structural consistency, computational cost, and training-data similarity to support practical model selection.
+
+- 🎯 **Sample-level Data Curation**  
+  Introduces a composite scoring strategy combining **KNN-GIQA perceptual fidelity** and **image–mask matching scores** to select high-quality synthetic samples for downstream segmentation tasks.
 
 
 ---
@@ -375,7 +381,7 @@ Directory to save corresponding masks
 
 #### (5) ControlNet
 
-ControlNet is a conditional diffusion-based model that enables precise image generation guided by structural conditions (e.g., masks).
+ControlNet is a conditional diffusion-based model that generates images guided by structural conditions (e.g., segmentation masks). In our implementation, dataset-specific text prompts provide additional modality-related information during image generation.
 
 ---
 
@@ -387,6 +393,7 @@ python train.py \
   --epochs 100 \
   --gpu {GPU_ID}
 ```
+
 #### 🔹 Inference
 
 ```bash
@@ -396,6 +403,40 @@ python infer.py \
   --images {NUM_IMAGES} \
   --save_path {PATH_TO_SAVE_RESULTS}
 ```
+
+#### 🔹 Dataset-specific Text Prompts
+
+The following text prompts are used for the seven medical imaging datasets. Each prompt describes the corresponding imaging modality and relevant anatomical or visual characteristics. The prompt is selected according to the `attr_type` configuration.
+
+**ISIC2017 (Dermoscopy)**
+
+> A realistic dermoscopic image of a skin lesion, showing natural skin texture, clinically plausible lesion pigmentation, and clearly defined lesion boundaries. Dermoscopy imaging style.
+
+**Polyp (Colonoscopy)**
+
+> A high-resolution colonoscopy image showing the inside of the colon with realistic lighting and texture. A small to medium-sized polyp is clearly visible on the colon wall, with natural folds and moist surfaces. Medical imaging style, endoscopic view, clean and clinical appearance.
+
+**Nuclei (Histopathology)**
+
+> A realistic H&E-stained histopathology image showing multiple cell nuclei with natural variations in nuclear morphology, staining intensity, and surrounding tissue texture. Digital pathology microscopy style.
+
+**Prostate (MRI)**
+
+> Generate a high-resolution T2-weighted MRI image of human prostate
+
+**Fundus (Retinal Fundus Photography)**
+
+> Realistic fundus image, human retina. The optic disc is visible as a bright oval structure. Within the disc, the optic cup appears as a distinct, pale, central depression. Retinal blood vessels converge and bend over the rim of the cup. Medical imaging style.
+
+**CHAOS (Abdominal CT)**
+
+> Clear 2D CT slice showing: - Liver/Spleen/Kidneys - Abdominal aorta - Psoas muscles, DICOM style, diagnostic quality
+
+**FeTS (Brain MRI)**
+
+> Brain MRI image showing: High-grade glioma, T2-weighted/FLAIR, Hyperintense lesion with peritumoral edema, Irregular margins, Necrotic core
+
+These prompts are fixed for each dataset and are used alongside the corresponding segmentation masks for conditional image generation.
 
 #### (6) Lefusion
 

@@ -43,7 +43,7 @@ if __name__ == '__main__':
     pt = ""
     if args.attr_type=='ISIC':
         img_files = '/path/to/your/DATASET/ISIC_resize/imgs/train'
-        pt = "High-resolution dermoscopic image of a malignant melanoma on human skin. The lesion has asymmetric shape, irregular borders, multiple colors (dark brown, black, blue-gray), and a blue-white veil. ISIC dataset style, clinical quality, macro shot, dermatology dataset."
+        pt = "A realistic dermoscopic image of a skin lesion, showing natural skin texture, clinically plausible lesion pigmentation, and clearly defined lesion boundaries. Dermoscopy imaging style."
     elif args.attr_type=='Chaos':
         img_files = '/path/to/your/DATASET/Chaos_resize/imgs/train'
         pt = "Clear 2D CT slice showing: - Liver/Spleen/Kidneys - Abdominal aorta - Psoas muscles, DICOM style, diagnostic quality"
@@ -52,10 +52,10 @@ if __name__ == '__main__':
         pt = "Brain MRI image showing: High-grade glioma, T2-weighted/FLAIR, Hyperintense lesion with peritumoral edema, Irregular margins, Necrotic core"
     elif args.attr_type=='Polyp':
         img_files = '/path/to/your/DATASET/Polyp_resize/imgs/train'
-        pt = "Pathology slide showing: Invasive carcinoma, H&E staining, 20x magnification, Clear nuclear pleomorphism"
+        pt = "A high-resolution colonoscopy image showing the inside of the colon with realistic lighting and texture. A small to medium-sized polyp is clearly visible on the colon wall, with natural folds and moist surfaces. Medical imaging style, endoscopic view, clean and clinical appearance."
     elif args.attr_type=='Nuclei':
         img_files = '/path/to/your/DATASET/Nuclei_resize/imgs/train'
-        pt = "Pathology slide showing: Invasive carcinoma, H&E staining, 20x magnification, Clear nuclear pleomorphism"
+        pt = "A realistic H&E-stained histopathology image showing multiple cell nuclei with natural variations in nuclear morphology, staining intensity, and surrounding tissue texture. Digital pathology microscopy style."
     elif args.attr_type=='Prostate':
         img_files = '/path/to/your/DATASET/Prostate_resize/imgs/train'
         pt = "Generate a high-resolution T2-weighted MRI image of human prostate"

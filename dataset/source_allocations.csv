@@ -1,0 +1,28 @@
+dataset,source_dataset,origin_code,centre_code,train_images,test_images,train_cases,test_cases,shared_case_ids
+Chaos,CHAOS CT,CHAOS,DEU Hospital,2299,575,16,4,0
+FeTS,FeTS-labeled MRI,FeTS2022,—,24256,6104,767,195,0
+Fundus,Drishti-GS,drishtiGS_,—,81,20,,,
+Fundus,G1020,image_,—,816,204,,,
+Fundus,ORIGA,numeric,—,520,130,,,
+Fundus,REFUGE,T,—,317,83,,,
+Fundus,REFUGE,V,—,323,77,,,
+Fundus,REFUGE,g,—,30,10,,,
+Fundus,REFUGE,n,—,290,70,,,
+ISIC,ISIC2017,ISIC2017,—,2000,600,,,
+Nuclei,MoNuSAC2018,MoNuSAC2018,—,26,6,,,
+Nuclei,MoNuSAC2020,MoNuSAC2020,—,167,41,,,
+Nuclei,PanNuke2Adrenal_gland,PanNuke2Adrenal_gland,—,119,29,,,
+Nuclei,PanNuke2Esophagus,PanNuke2Esophagus,—,103,25,,,
+Nuclei,PanNuke3Bile-duct,PanNuke3Bile-duct,—,127,31,,,
+Nuclei,PanNuke3Uterus,PanNuke3Uterus,—,131,32,,,
+Nuclei,TNBC,TNBC,—,40,10,,,
+Polyp,CVC-ClinicDB,CVC-ClinicDB,—,479,133,,,
+Polyp,CVC-ColonDB,CVC-ColonDB,—,305,75,,,
+Polyp,ETIS,ETIS,—,160,36,,,
+Polyp,Kvasir-SEG,Kvasir-SEG,—,806,194,,,
+Prostate,I2CVB,I2CVB,I2CVB,960,256,15,4,0
+Prostate,NCI-ISBI13-associated,ISBI,ISBI,450,128,23,7,0
+Prostate,NCI-ISBI13-associated,ISBI_1.5,ISBI_1.5,740,226,23,7,0
+Prostate,PROMISE12-associated,BIDMC,BIDMC,396,125,9,3,0
+Prostate,PROMISE12-associated,HK,HK,216,72,9,3,0
+Prostate,PROMISE12-associated,UCL,UCL,243,75,10,3,0
